@@ -48,3 +48,52 @@ It should be in your path, but in case it isn't, you can find it in this locatio
 Right-click on the "Default Web Site" and chose "Add Application..."  
 ![](images/iis-1.png)  
 
+Fill in the following fields:
+* Alias: wia  
+* Application pool: .NET v4.5 Classic  
+* Physical path: The path to an existing folder  
+
+![](images/iis-2.png)  
+
+Add the `index.aspx` file with the following content in the physical path. The content should be:  
+```
+<%=Context.User.Identity.Name%>
+```
+
+Enable Windows Authentication:
+![](images/iis-3.png)  
+![](images/iis-4.png)  
+
+This is really all you need to enable the Windows Authentication.
+
+Here is what the page looks like in Chrome:  
+![](images/iis-5.png)  
+
+## Limit access - authorization
+Create a new group  
+![](images/group-1.png)  
+![](images/group-2.png)  
+
+Add the following `web.config` file in the physical path:  
+```xml
+<configuration>
+  <system.web>
+    <authentication mode="Windows" />
+    <identity impersonate="true" />
+    <authorization> 
+	    <allow roles="DESKTOP-J3KAOIF\WIA" />   
+	    <deny users="*" /> 
+    </authorization>
+  </system.web>
+</configuration>
+```
+This indicates that only the members of the WIA group that you just created are allowed access.  
+If you added your current user, you should be able to access.  
+Remove your user from the group, and you will be rejected.  
+
+Use command
+```
+gpresult /v
+```
+to see current user's group membership.  
+Remember that you have to log out and in before changes to group membership take effect.  
