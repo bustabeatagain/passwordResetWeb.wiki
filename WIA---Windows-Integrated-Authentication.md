@@ -81,8 +81,9 @@ Add the following `web.config` file in the physical path:
     <authentication mode="Windows" />
     <identity impersonate="true" />
     <authorization> 
-	    <allow roles="DESKTOP-J3KAOIF\WIA" />   
+	    <allow roles="WIA" />   
 	    <deny users="*" /> 
+      <roleManager defaultProvider="AspNetWindowsTokenRoleProvider" enabled="true" />
     </authorization>
   </system.web>
 </configuration>
