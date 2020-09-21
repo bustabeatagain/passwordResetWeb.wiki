@@ -4,8 +4,18 @@
 [Create the simplest possible web application](#create-the-simplest-possible-web-application)  
 
 ## General
-This document describes how to configure IIS 10 on Windows 10 to use WIA - Windows Integrated Authentication
-Simply put, IWA enables you to authenticate to a web application without having to specify your username and password.
+This document describes how to configure IIS 10 on Windows 10 to use WIA - Windows Integrated Authentication  
+Simply put, WIA enables you to authenticate to a web application without having to specify your username and password.
+
+## Add web site to loca intranet
+Run inetcpl.cpl and select the "Security" tab:  
+![](images/inetcpl-1.png)  
+
+Click on the "Sites" button.    
+![](images/inetcpl-2.png)  
+ Make sure that none of the check-boxes are checked. That is the safest setting. Click "Advanced":  
+![](images/inetcpl-3.png)  
+Add the web site name. If you are just trying this out or during the development and test phase, you should only have "localhost" in the list of web sites.  
 
 ## Enable IIS Windows features
 Run optionalfeatures.exe
@@ -96,5 +106,9 @@ Use command
 ```
 gpresult /v
 ```
-to see current user's group membership.  
-Remember that you have to log out and in before changes to group membership take effect.  
+to see current user's active group memberships.  
+Remember that you have to log out and in before changes to group memberships take effect.  
+
+## Granular control
+If you just want to limit who can access the web application as a whole, you are done, but what if you want to control the content of the pages, or show information specific to the user, you need more control.  
+  
