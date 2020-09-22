@@ -110,5 +110,43 @@ to see current user's active group memberships.
 Remember that you have to log out and in before changes to group memberships take effect.  
 
 ## Granular control
-If you just want to limit who can access the web application as a whole, you are done, but what if you want to control the content of the pages, or show information specific to the user, you need more control.  
-  
+If you just want to limit who can access the web application as a whole, you are done. But what if you want to control the content of the pages, or show information specific to the user, you need more control.  
+First we need to allow all users access to the application. We do this by commenting out the `allow` and `deny` elements. The web.config file should look like this:  
+```xml
+<configuration>
+  <system.web>
+    <authentication mode="Windows" />
+    <identity impersonate="true" />
+    <authorization> 
+<!--  
+        <allow roles="WIA" />   
+        <deny users="*" /> 
+-->
+      <roleManager defaultProvider="AspNetWindowsTokenRoleProvider" enabled="true" />
+    </authorization>
+  </system.web>
+</configuration>
+```
+Then, let's add a bit of code to the `index.aspx` file. The file should look like this:  
+```xml
+<%@ Page Language="C#" %>
+<%@ Import Namespace="System.Web.Security" %>
+<html>
+    <body>
+        <p>
+            <%=Context.User.Identity.Name%>
+        </p>
+        <%if(Roles.IsUserInRole("WIA")) {%>
+            <p>
+                WIA-user            
+            </p>        
+        <%}%>
+    </body>
+</html>
+```
+As you can see, the `Roles` class in the namespace `System.Web.Security` has a static method `IsUserInRole`. It returns `true` if the user is part of the specified group.  
+Here is how the page looks like now in Chrome:  
+![](images/asp-1.png)  
+
+## What about ASP.NET Core?  
+Let's first create a minimal Core application to test this out.  
