@@ -150,3 +150,14 @@ Here is how the page looks like now in Chrome:
 
 ## What about ASP.NET Core?  
 Let's first create a minimal Core application to test this out.  
+Use the dotnet cli and give command:  
+```
+dotnet new webapi
+```
+Publish the web app
+```
+dotnet publish
+```
+You will also need to download and install [ASP.NET Core 3.1 Runtime](https://dotnet.microsoft.com/download/dotnet-core/thank-you/runtime-aspnetcore-3.1.8-windows-hosting-bundle-installer)  
+
+Add a new application to IIS setting the physical path to the publish directory.  Follow instructions here: [https://docs.microsoft.com/en-us/aspnet/core/host-and-deploy/iis/?view=aspnetcore-3.1](https://docs.microsoft.com/en-us/aspnet/core/host-and-deploy/iis/?view=aspnetcore-3.1)
